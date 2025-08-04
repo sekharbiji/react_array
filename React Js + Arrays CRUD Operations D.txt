@@ -1,0 +1,119 @@
+React Js + Arrays CRUD Operations Development Steps
+====================================================
+Step1:Create a React Js project
+
+ >npx create-react-app arrays-crud
+
+Step2:switch to the project location
+
+ >cd arrays-crud
+
+Step3:open the project into vscode
+
+ arrays-crud>code .
+
+Step4:install bootstrap into your project
+
+ arrays-crud>npm i bootstrap
+
+Note:add the following import statement into index.js
+     
+      import 'bootstrap/dist/css/bootstrap.min.css';
+Step5:create a Student component with src/components folder
+import React, { useState } from "react";
+
+const Student = () => {
+  const [students, setStudents] = useState([]);
+  const [id, setId] = useState();
+  const [name, setName] = useState();
+  const [course, setCourse] = useState();
+  
+  const saveStudent = (e)=>{
+    e.preventDefault();
+    const newStudent = {id,name,course};
+    setStudents([...students,newStudent]);
+    setId('');
+    setName('');
+    setCourse('');
+    console.log(students);
+  }
+  return (
+    <div className="container">
+      <div className="card">
+        <div className="card-header">
+          <h1>Create Student</h1>
+        </div>
+        <div className="card-body">
+          <form>
+            <div className="mb-3">
+              <label for="exampleId" className="form-label">
+                Student Id
+              </label>
+              <input type="text" 
+                   className="form-control"
+                   id="id" 
+                   name="id"
+                   onChange={(e)=>setId(e.target.value)}/>
+            </div>
+             <div className="mb-3">
+              <label for="exampleName" className="form-label">
+                Student Name
+              </label>
+              <input type="text"
+                     className="form-control" 
+                     id="name"
+                     name="name"
+                     onChange={(e)=>setName(e.target.value)} />
+            </div>
+            <div className="mb-3">
+              <label for="exampleName" className="form-label">
+                Student Course
+              </label>
+              <input type="text"
+                     className="form-control"
+                     id="course"
+                     name="course"
+                     onChange={(e)=>setCourse(e.target.value)} />
+            </div>
+            <button className="btn btn-primary" onClick={saveStudent}>Save</button>
+          </form>
+        </div>
+          {id} {name} {course}
+      </div>
+      <div className="card">
+       <div className="card-header">
+         <h1>Student List</h1>
+       </div>
+       <div className="card-body">
+          <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {
+                    students.map((student,index)=> 
+                    <tr key={index}>
+                        <td>{student.id}</td>
+                        <td>{student.name}</td>
+                        <td>{student.course}</td>
+                        <td>
+                            <button className="btn btn-primary" style={{marginRight:10}}>Update</button>
+                            <button className="btn btn-danger" style={{marginRight:10}}> View</button>
+                            <button className="btn btn-warning">Delete</button>
+                        </td>
+                    </tr>)
+                }
+            </tbody>
+          </table>
+       </div>
+      </div>
+    </div>
+  );
+};
+
+export default Student;
